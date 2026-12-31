@@ -1,5 +1,7 @@
 ---
+import { CONTACT_EMAIL } from "../lib/contact";
 import { withBase } from "../lib/paths";
+import { RESUME_PATH } from "../lib/resume";
 
 const year = new Date().getFullYear();
 ---
@@ -8,13 +10,12 @@ const year = new Date().getFullYear();
   <div class="container footer-inner">
     <div class="footer-cta">
       <p class="eyebrow">Get in touch</p>
-      <!-- PLACEHOLDER: confirm public contact email for the new site -->
-      <a class="footer-email" href="mailto:hello@example.com">hello@example.com</a>
+      <a class="footer-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
     </div>
     <ul class="footer-links">
       <li><a href="https://www.linkedin.com/in/jonathannmuir/">LinkedIn</a></li>
       <li><a href="https://github.com/jonathanmuir-flc">GitHub</a></li>
-      <li><a href={withBase("/contact")}>Resume</a></li>
+      {RESUME_PATH && <li><a href={withBase(RESUME_PATH)}>Resume</a></li>}
     </ul>
     <p class="footer-meta">
       © {year} Jonathan Muir · Designed as a system, built with an AI-assisted
@@ -36,10 +37,23 @@ const year = new Date().getFullYear();
     padding-block: var(--space-12);
   }
 
+  /* Lets the address wrap instead of widening the page on very narrow screens. */
+  .footer-cta {
+    min-width: 0;
+  }
+
   .footer-email {
+    overflow-wrap: anywhere;
     font-size: var(--text-lg);
     font-weight: 600;
     text-decoration: none;
+  }
+
+  /* Phones: one size down so the address stays on one line. */
+  @media (max-width: 40rem) {
+    .footer-email {
+      font-size: var(--text-base);
+    }
   }
 
   .footer-links {

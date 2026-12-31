@@ -10,6 +10,7 @@ outcome: "[Placeholder] One-line measurable outcome goes here."
 featured: true
 nda: true
 order: 2
+draft: true
 ---
 
 > **Placeholder content.** This entry exists to validate the case-study

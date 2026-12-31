@@ -1,35 +1,42 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL } from "../lib/contact";
+import { withBase } from "../lib/paths";
+import { RESUME_PATH } from "../lib/resume";
+
+const routes = ["email", "LinkedIn", "GitHub", ...(RESUME_PATH ? ["resume"] : [])];
 ---
 
-<BaseLayout title="Contact" description="Contact Jonathan Muir — resume, email, LinkedIn, GitHub.">
+<BaseLayout title="Contact" description={`Contact Jonathan Muir — ${routes.join(", ")}.`}>
   <section class="container page-head">
     <h1>Contact</h1>
-    <p class="lede">
-      [Placeholder] Open to staff/lead design-technologist conversations.
-      The fastest routes:
-    </p>
+    <p class="lede">Reach me by email or on LinkedIn. My code is on GitHub.</p>
   </section>
 
   <section class="container actions">
-    <!-- PLACEHOLDER: confirm public email + whether a contact form is wanted (open question in brief) -->
-    <a class="action" href="mailto:hello@example.com">
-      <span class="eyebrow">Email</span>
-      <span class="action-value">hello@example.com</span>
+    {/* Label and value are divs, not spans: the last-two-words pass (lib/typography.ts)
+        would join two inline elements with a space that becomes a third grid row. */}
+    <a class="action action-email" href={`mailto:${CONTACT_EMAIL}`}>
+      <div class="eyebrow">Email</div>
+      <div class="action-value">{CONTACT_EMAIL}</div>
     </a>
     <a class="action" href="https://www.linkedin.com/in/jonathannmuir/">
-      <span class="eyebrow">LinkedIn</span>
-      <span class="action-value">in/jonathannmuir</span>
-    </a>
-    <!-- PLACEHOLDER: resume PDF added in Phase 2/3 -->
-    <a class="action" href="#" aria-disabled="true">
-      <span class="eyebrow">Resume</span>
-      <span class="action-value">Download PDF (coming with Phase 2 content)</span>
+      <div class="eyebrow">LinkedIn</div>
+      <div class="action-value">in/jonathannmuir</div>
     </a>
     <a class="action" href="https://github.com/jonathanmuir-flc">
-      <span class="eyebrow">GitHub</span>
-      <span class="action-value">jonathanmuir-flc</span>
+      <div class="eyebrow">GitHub</div>
+      <div class="action-value">jonathanmuir-flc</div>
     </a>
+    {
+      /* Shown once public/resume.pdf exists (see lib/resume.ts). */
+      RESUME_PATH && (
+        <a class="action" href={withBase(RESUME_PATH)}>
+          <div class="eyebrow">Resume</div>
+          <div class="action-value">Download PDF</div>
+        </a>
+      )
+    }
   </section>
 </BaseLayout>
 
@@ -51,9 +58,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   .actions {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
     gap: var(--space-4);
     padding-bottom: var(--space-16);
+  }
+
+  /* Phones: one column. Wider: Email spans the row, the rest sit in pairs. */
+  @media (min-width: 40rem) {
+    .actions {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .action-email {
+      grid-column: 1 / -1;
+    }
   }
 
   .action {
@@ -64,6 +81,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     text-decoration: none;
+    min-width: 0;
     transition: border-color var(--duration-quick) var(--ease-out);
   }
 
@@ -72,6 +90,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   .action-value {
+    overflow-wrap: anywhere;
     font-weight: 600;
+  }
+
+  /* The address stays on one line: it fits inside the card's padding
+     from 375px up at this size. */
+  .action-email .action-value {
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
 </style>
