@@ -1,0 +1,145 @@
+---
+/**
+ * Visuals for the Inflated 3D shape kit case study. Rendered by
+ * pages/work/[slug].astro after the entry's Markdown body.
+ * Images: src/assets/shape-kit/, all renders without type.
+ */
+import type { ImageMetadata } from "astro";
+import CropFrame from "../CropFrame.astro";
+import stack from "../../assets/shape-kit/layout-stack.webp";
+import macro from "../../assets/shape-kit/layout-macro.webp";
+import early from "../../assets/shape-kit/early-blob.webp";
+import finishes from "../../assets/shape-kit/finishes.webp";
+import disc from "../../assets/shape-kit/shape-01-disc.webp";
+import connector from "../../assets/shape-kit/shape-02-connector.webp";
+import coil from "../../assets/shape-kit/shape-03-coil.webp";
+import infinity from "../../assets/shape-kit/shape-04-infinity.webp";
+import written from "../../assets/shape-kit/shape-05-written.webp";
+import lattice from "../../assets/shape-kit/shape-06-lattice.webp";
+import ribbed from "../../assets/shape-kit/shape-07-ribbed.webp";
+import plus from "../../assets/shape-kit/shape-08-plus.webp";
+
+const shapes: { name: string; image: ImageMetadata }[] = [
+  { name: "Disc", image: disc },
+  { name: "Connector", image: connector },
+  { name: "Coil", image: coil },
+  { name: "Infinity loop", image: infinity },
+  { name: "Written path tube", image: written },
+  { name: "Lattice sphere", image: lattice },
+  { name: "Ribbed sphere", image: ribbed },
+  { name: "Lobed plus", image: plus },
+];
+---
+
+<h2>Visuals</h2>
+
+<div class="figures two">
+  <CropFrame
+    image={stack}
+    alt="A tall layout: a clear lattice, a large blue sphere, a green connector and a purple plus stacked down the frame, with a blurred blue sphere in the bottom corner."
+    caption="A vertical layout from the kit."
+  />
+  <div class="pair-column">
+    <CropFrame
+      image={early}
+      alt="An early render: one pale blue blob made of several bulging lobes, with rough creases where they meet."
+      caption="Early: an organic blob."
+      ratio="4 / 3"
+    />
+    <CropFrame
+      image={macro}
+      alt="A later render: a large blue ribbed sphere cropped by the frame, a green three-node connector and a small peach sphere."
+      caption="Later: recognizable shapes in a layout."
+      ratio="4 / 3"
+    />
+  </div>
+</div>
+
+<figure class="library">
+  <ul>
+    {
+      shapes.map(({ name, image }) => (
+        <li>
+          <img
+            src={image.src}
+            width={image.width}
+            height={image.height}
+            alt={`${name}, rendered in blue.`}
+            loading="lazy"
+            decoding="async"
+          />
+          <span>{name}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <figcaption>The eight shapes in the library.</figcaption>
+</figure>
+
+<div class="figures">
+  <CropFrame
+    image={finishes}
+    alt="Four spheres in a row, one per material finish: saturated blue, pearly clear, a blue-to-clear gradient and frosted clear."
+    caption="The four material finishes."
+  />
+</div>
+
+<style>
+  .pair-column {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .library {
+    display: grid;
+    gap: var(--space-3);
+    margin-block: var(--space-8);
+  }
+
+  /* Same mat as CropFrame, holding a grid of tiles. */
+  .library ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-3);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    background: var(--color-surface-sunken);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  @media (min-width: 40rem) {
+    .library ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .library li {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    min-width: 0;
+  }
+
+  .library img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  /* One line per name: every name fits its tile at 375px and up. */
+  .library span {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-secondary);
+    white-space: nowrap;
+  }
+
+  figcaption {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+</style>

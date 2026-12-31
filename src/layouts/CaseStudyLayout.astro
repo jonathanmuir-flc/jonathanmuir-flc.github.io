@@ -1,0 +1,232 @@
+---
+/**
+ * The case study template: head (client, title, summary, tags, meta),
+ * an optional hero, the body column, an optional outcome callout and the
+ * footer links. Used by every page under /work/.
+ *
+ * Body content goes in the default slot and is written as h2 sections.
+ * Two helpers are available to it:
+ *   .wide     breaks an element out of the text column to the full
+ *             container width (diagrams, large figures)
+ *   .figures  stacks figures; add .two for two columns on wider screens
+ */
+import BaseLayout from "./BaseLayout.astro";
+import { withBase } from "../lib/paths";
+import { TAG_LABELS, type Tag } from "../lib/tags";
+
+interface Props {
+  title: string;
+  client: string;
+  summary: string;
+  tags: Tag[];
+  /** Label and value pairs under the summary. Leave out any with no value. */
+  meta: Array<[string, string]>;
+  nda?: boolean;
+  /** One-line outcome for the callout under the body. */
+  outcome?: string;
+  /**
+   * For a title that cannot break into lines of two or more words on a
+   * phone: sets it one step smaller there so it fits on one line.
+   */
+  compactTitle?: boolean;
+}
+
+const { title, client, summary, tags, meta, nda = false, outcome, compactTitle = false } =
+  Astro.props;
+---
+
+<BaseLayout title={title} description={summary}>
+  <article>
+    <header class="container study-head">
+      <p class="eyebrow">
+        <a href={withBase("/work")}>Work</a> / {client}
+      </p>
+      <h1 class:list={{ "is-compact": compactTitle }}>{title}</h1>
+      <p class="study-summary">{summary}</p>
+      <ul class="study-tags">
+        {tags.map((tag) => <li>{TAG_LABELS[tag]}</li>)}
+      </ul>
+      {
+        nda && (
+          <p class="nda-note">
+            Some details of this project are limited by confidentiality
+            agreements; process and outcomes are described at the level that
+            can be shared.
+          </p>
+        )
+      }
+      {
+        meta.length > 0 && (
+          <dl class="study-meta">
+            {meta.map(([label, value]) => (
+              <div>
+                <dt class="eyebrow">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </header>
+
+    <slot name="hero" />
+
+    <div class="container study-body">
+      <slot />
+      {
+        outcome && (
+          <aside class="outcome-callout">
+            <p class="eyebrow">Outcome</p>
+            <p>{outcome}</p>
+          </aside>
+        )
+      }
+      <nav class="study-footer" aria-label="Case study navigation">
+        <a href={withBase("/work")}>← All case studies</a>
+        <a href={withBase("/contact")}>Discuss a role →</a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* Lets .wide below measure the page instead of the text column. */
+  article {
+    container-type: inline-size;
+  }
+
+  .study-head {
+    padding-block: var(--space-16) var(--space-8);
+    display: grid;
+    gap: var(--space-4);
+    max-width: 52rem;
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+  }
+
+  @media (max-width: 40rem) {
+    h1.is-compact {
+      font-size: var(--text-lg);
+    }
+  }
+
+  .study-summary {
+    font-size: var(--text-md);
+    color: var(--color-ink-secondary);
+  }
+
+  .study-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+
+  .study-tags li {
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+  }
+
+  .nda-note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    border-left: 3px solid var(--color-border);
+    padding-left: var(--space-4);
+  }
+
+  .study-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--space-4);
+    border-block: 1px solid var(--color-border);
+    padding-block: var(--space-6);
+  }
+
+  .study-meta dd {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-sm);
+  }
+
+  .study-body {
+    max-width: 44rem;
+    padding-bottom: var(--space-16);
+  }
+
+  .study-body :global(h2) {
+    font-size: var(--text-lg);
+    margin-block: var(--space-12) var(--space-4);
+  }
+
+  .study-body :global(p),
+  .study-body :global(ul),
+  .study-body :global(ol) {
+    margin-block: var(--space-4);
+    color: var(--color-ink-secondary);
+  }
+
+  .study-body :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
+  .study-body :global(blockquote) {
+    border-left: 3px solid var(--color-accent);
+    padding-left: var(--space-4);
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* The text column is centered on the page, so a centered breakout lines
+     up with the container edges of the head above it. */
+  .study-body :global(.wide) {
+    width: min(100cqi, var(--container-max));
+    max-width: none;
+    padding-inline: var(--container-pad);
+    margin-inline-start: 50%;
+    translate: -50% 0;
+  }
+
+  .study-body :global(.figures) {
+    display: grid;
+    gap: var(--space-8);
+    margin-block: var(--space-8);
+    align-items: start;
+  }
+
+  @media (min-width: 40rem) {
+    .study-body :global(.figures.two) {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .outcome-callout {
+    margin-block: var(--space-12);
+    padding: var(--space-6);
+    background: var(--color-surface-sunken);
+    border-radius: var(--radius-lg);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  /* The body's paragraph spacing does not apply inside the callout. */
+  .study-body .outcome-callout p {
+    margin-block: 0;
+  }
+
+  .study-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-8);
+    margin-top: var(--space-12);
+  }
+</style>

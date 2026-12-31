@@ -4,9 +4,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudyCard from "../components/CaseStudyCard.astro";
 import { withBase } from "../lib/paths";
 
-const featured = (await getCollection("caseStudies", ({ data }) => data.featured && !data.draft))
+const published = await getCollection("caseStudies", ({ data }) => !data.draft);
+const featured = published
+  .filter(({ data }) => data.featured)
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
+// A single project gets the feature layout so it does not read as a
+// grid with cards missing.
+const single = featured.length === 1;
 ---
 
 <BaseLayout title="Home">
@@ -30,10 +35,10 @@ const featured = (await getCollection("caseStudies", ({ data }) => data.featured
   <section class="container section">
     <div class="section-head">
       <h2>Selected work</h2>
-      <a href={withBase("/work")}>All case studies →</a>
+      {published.length > featured.length && <a href={withBase("/work")}>All case studies →</a>}
     </div>
-    <div class="card-grid">
-      {featured.map((entry) => <CaseStudyCard entry={entry} />)}
+    <div class:list={["card-grid", { "is-single": single }]}>
+      {featured.map((entry) => <CaseStudyCard entry={entry} wide={single} />)}
     </div>
   </section>
 
@@ -133,6 +138,10 @@ const featured = (await getCollection("caseStudies", ({ data }) => data.featured
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
     gap: var(--space-6);
+  }
+
+  .card-grid.is-single {
+    grid-template-columns: 1fr;
   }
 
   .about-teaser {
