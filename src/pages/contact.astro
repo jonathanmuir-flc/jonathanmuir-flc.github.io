@@ -16,13 +16,17 @@ const routes = ["email", "LinkedIn", "GitHub", ...(RESUME_PATH ? ["resume"] : []
   <section class="container actions">
     {/* Label and value are divs, not spans: the last-two-words pass (lib/typography.ts)
         would join two inline elements with a space that becomes a third grid row. */}
-    <a class="action" href={`mailto:${CONTACT_EMAIL}`}>
+    <a class="action action-email" href={`mailto:${CONTACT_EMAIL}`}>
       <div class="eyebrow">Email</div>
       <div class="action-value">{CONTACT_EMAIL}</div>
     </a>
     <a class="action" href="https://www.linkedin.com/in/jonathannmuir/">
       <div class="eyebrow">LinkedIn</div>
       <div class="action-value">in/jonathannmuir</div>
+    </a>
+    <a class="action" href="https://github.com/jonathanmuir-flc">
+      <div class="eyebrow">GitHub</div>
+      <div class="action-value">jonathanmuir-flc</div>
     </a>
     {
       /* Shown once public/resume.pdf exists (see lib/resume.ts). */
@@ -33,10 +37,6 @@ const routes = ["email", "LinkedIn", "GitHub", ...(RESUME_PATH ? ["resume"] : []
         </a>
       )
     }
-    <a class="action" href="https://github.com/jonathanmuir-flc">
-      <div class="eyebrow">GitHub</div>
-      <div class="action-value">jonathanmuir-flc</div>
-    </a>
   </section>
 </BaseLayout>
 
@@ -58,10 +58,19 @@ const routes = ["email", "LinkedIn", "GitHub", ...(RESUME_PATH ? ["resume"] : []
 
   .actions {
     display: grid;
-    /* 21.5rem keeps the email address on one line in every column count. */
-    grid-template-columns: repeat(auto-fill, minmax(min(21.5rem, 100%), 1fr));
     gap: var(--space-4);
     padding-bottom: var(--space-16);
+  }
+
+  /* Phones: one column. Wider: Email spans the row, the rest sit in pairs. */
+  @media (min-width: 40rem) {
+    .actions {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .action-email {
+      grid-column: 1 / -1;
+    }
   }
 
   .action {
@@ -72,6 +81,7 @@ const routes = ["email", "LinkedIn", "GitHub", ...(RESUME_PATH ? ["resume"] : []
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     text-decoration: none;
+    min-width: 0;
     transition: border-color var(--duration-quick) var(--ease-out);
   }
 
@@ -82,5 +92,12 @@ const routes = ["email", "LinkedIn", "GitHub", ...(RESUME_PATH ? ["resume"] : []
   .action-value {
     overflow-wrap: anywhere;
     font-weight: 600;
+  }
+
+  /* The address stays on one line: it fits inside the card's padding
+     from 375px up at this size. */
+  .action-email .action-value {
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
 </style>
