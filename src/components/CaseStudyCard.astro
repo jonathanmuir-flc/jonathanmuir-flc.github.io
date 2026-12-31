@@ -5,28 +5,50 @@ import { TAG_LABELS } from "../lib/tags";
 
 interface Props {
   entry: CollectionEntry<"caseStudies">;
+  /**
+   * Feature layout: image beside the text on wider screens. For a card
+   * that stands alone in its row, where a single grid column would look
+   * like the rest of the set is missing.
+   */
+  wide?: boolean;
 }
 
-const { entry } = Astro.props;
-const { title, client, summary, tags, nda } = entry.data;
+const { entry, wide = false } = Astro.props;
+const { title, client, summary, tags, nda, cover, coverAlt, card } = entry.data;
 ---
 
-<article class="card" data-tags={tags.join(" ")}>
-  <div class="card-media" aria-hidden="true">
-    <span class="card-media-note">Visual — Phase 3</span>
-  </div>
+<article class:list={["card", { "is-wide": wide }]} data-tags={tags.join(" ")}>
+  {
+    cover && (
+      <div class="card-media">
+        <img
+          src={cover.src}
+          width={cover.width}
+          height={cover.height}
+          alt={coverAlt ?? ""}
+          loading={wide ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </div>
+    )
+  }
   <div class="card-body">
-    <p class="eyebrow">{client}{nda && <span class="nda-badge">NDA-reviewed</span>}</p>
+    <p class="eyebrow">
+      {card?.eyebrow ?? client}{nda && <span class="nda-badge">NDA-reviewed</span>}
+    </p>
     <h3><a href={withBase(`/work/${entry.id}`)}>{title}</a></h3>
-    <p class="card-summary">{summary}</p>
+    <p class="card-summary">{card?.summary ?? summary}</p>
     <ul class="card-tags">
-      {tags.map((tag) => <li>{TAG_LABELS[tag]}</li>)}
+      {tags.map((tag, i) => <li>{(i === 0 && card?.tagLabel) || TAG_LABELS[tag]}</li>)}
     </ul>
   </div>
 </article>
 
 <style>
   .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -40,33 +62,35 @@ const { title, client, summary, tags, nda } = entry.data;
     translate: 0 -2px;
   }
 
-  .card-media {
-    aspect-ratio: 16 / 9;
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--color-surface-sunken),
-      var(--color-surface-sunken) 12px,
-      var(--color-surface) 12px,
-      var(--color-surface) 24px
-    );
-    display: grid;
-    place-items: center;
-    border-bottom: 1px solid var(--color-border);
+  /* display: flex above would otherwise beat the hidden attribute the
+     Work filter sets. */
+  .card[hidden] {
+    display: none;
   }
 
-  .card-media-note {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-ink-muted);
+  /* Monochrome mat: the visual sits in a sunken frame at 16:9, so the
+     project's own palette is the only color on the card. */
+  .card-media {
+    background: var(--color-surface-sunken);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-3);
+  }
+
+  .card-media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     background: var(--color-surface);
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-sm);
-    border: 1px dashed var(--color-border);
   }
 
   .card-body {
+    flex: 1;
     padding: var(--space-6);
     display: grid;
+    align-content: start;
     gap: var(--space-3);
   }
 
@@ -92,10 +116,6 @@ const { title, client, summary, tags, nda } = entry.data;
     inset: 0;
   }
 
-  .card {
-    position: relative;
-  }
-
   .card-summary {
     font-size: var(--text-sm);
     color: var(--color-ink-secondary);
@@ -116,5 +136,43 @@ const { title, client, summary, tags, nda } = entry.data;
     background: color-mix(in srgb, var(--color-accent) 8%, transparent);
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
+  }
+
+  /* ---- Feature layout ------------------------------------------- */
+  @media (min-width: 48rem) {
+    .card.is-wide {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .is-wide .card-media {
+      flex: 3;
+      display: flex;
+      border-bottom: 0;
+      border-right: 1px solid var(--color-border);
+    }
+
+    /* 16:9 by default; when the text column is taller, the image grows
+       to match and crops instead of leaving an empty mat below it. */
+    .is-wide .card-media img {
+      flex: 1;
+      min-width: 0;
+      height: auto;
+      aspect-ratio: auto;
+    }
+
+    .is-wide .card-body {
+      flex: 2;
+      align-content: center;
+      padding: var(--space-8);
+    }
+
+    .is-wide h3 {
+      font-size: var(--text-lg);
+    }
+
+    .is-wide .card-summary {
+      font-size: var(--text-base);
+    }
   }
 </style>

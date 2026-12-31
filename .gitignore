@@ -28,3 +28,6 @@ RESUME-SOURCE.md
 # defensive: keep this tracked even if a broad ignore rule gets added later
 # required by GitHub Pages, see docs/DEPLOYMENT.md
 !public/.nojekyll
+
+# draft visuals: local review only, never committed
+src/assets/*-draft/
