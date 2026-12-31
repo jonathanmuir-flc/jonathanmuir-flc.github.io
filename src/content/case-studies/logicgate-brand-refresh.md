@@ -10,6 +10,7 @@ tags: ["design-systems", "product-design"]
 outcome: "[Placeholder] One-line measurable outcome goes here."
 featured: true
 order: 1
+draft: true
 ---
 
 > **Placeholder content.** This entry exists to validate the case-study

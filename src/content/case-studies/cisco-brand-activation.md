@@ -9,6 +9,7 @@ tags: ["motion-emerging-tech"]
 outcome: "[Placeholder] One-line measurable outcome goes here."
 nda: true
 order: 3
+draft: true
 ---
 
 > **Placeholder content.** This entry exists to validate the case-study
