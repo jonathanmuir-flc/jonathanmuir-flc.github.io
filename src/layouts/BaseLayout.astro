@@ -12,11 +12,11 @@ interface Props {
 
 const {
   title,
-  description = "Jonathan Muir — creative technologist and product designer working at the intersection of design systems, motion, and engineering.",
+  description = "Jonathan Muir — design engineer and product designer working at the intersection of design systems, motion, and engineering.",
 } = Astro.props;
 
 const pageTitle =
-  title === "Home" ? "Jonathan Muir — Creative Technologist" : `${title} — Jonathan Muir`;
+  title === "Home" ? "Jonathan Muir — Design Engineer" : `${title} — Jonathan Muir`;
 
 // Staging builds are noindexed so the preview never competes with production.
 const isStaging = import.meta.env.PUBLIC_DEPLOY_ENV === "staging";

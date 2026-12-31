@@ -2,26 +2,47 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { withBase } from "../lib/paths";
 
+/* Facts only, from RESUME-SOURCE.md. Oldest first. */
 const arc = [
-  { org: "Cisco", note: "[Placeholder] Enterprise brand activation & product design" },
-  { org: "Dell Technologies", note: "[Placeholder] Print production at global scale" },
-  { org: "Flex", note: "[Placeholder] Web redesign in a matrixed org" },
-  { org: "LogicGate", note: "[Placeholder] Brand & product systems for AI-era GRC" },
-  { org: "Startup contract", note: "[Placeholder] Current print/collateral system work" },
+  {
+    org: "Cisco",
+    years: "2011–2014",
+    note: "The first of two stints as a senior motion graphics designer, working on motion for the company's design language.",
+  },
+  {
+    org: "Dell Technologies",
+    years: "2014–2019",
+    note: "I worked with product teams to turn complex technical solutions into data-rich visual systems and interactive motion assets. With marketing, I delivered global campaigns and web experiences across multiple formats.",
+  },
+  {
+    org: "Flex",
+    years: "2019–2021",
+    note: "I led an audit of the company's global site capabilities and built an interactive portal for account executives and sales. I also supported the executive team on video and livestream sessions.",
+  },
+  {
+    org: "Cisco",
+    years: "2021–2024",
+    note: "I came back to lead motion systems for the design language, delivering functional animation and tokens ready for deployment. I also mentored designers through critique and the company's UX mentoring program.",
+  },
+  {
+    org: "LogicGate",
+    years: "2024–present",
+    note: "LogicGate makes an AI platform for governance, risk and compliance. I led a ground-up website redesign and a brand refresh, built the brand system documentation, and am now evolving the design system with agentic workflows.",
+  },
 ];
 ---
 
 <BaseLayout
   title="About"
-  description="Career arc and philosophy — systems thinking across design, marketing, product, and engineering."
+  description="Jonathan Muir's career arc: Cisco, Dell Technologies, Flex and LogicGate, working with product, engineering and marketing teams."
 >
   <section class="container page-head">
     <h1>About</h1>
-    <!-- PLACEHOLDER — full narrative written in Phase 2 -->
     <p class="lede">
-      [Placeholder] The short version: fifteen years moving between design,
-      marketing, product, and engineering — and a conviction that the most
-      interesting problems live where those disciplines overlap.
+      I'm a design engineer with a brand background. I bring more than fifteen
+      years in typography, color, layout and motion to building the systems
+      that scale them. I partner with product, engineering and leadership, and
+      document the work so it's repeatable.
     </p>
   </section>
 
@@ -31,21 +52,13 @@ const arc = [
       {
         arc.map((stop) => (
           <li>
+            <p class="eyebrow">{stop.years}</p>
             <h3>{stop.org}</h3>
-            <p>{stop.note}</p>
+            <p class="arc-note">{stop.note}</p>
           </li>
         ))
       }
     </ol>
-  </section>
-
-  <section class="container section">
-    <h2>Philosophy</h2>
-    <p>
-      [Placeholder] Systems over one-offs. Frameworks over heroics. A working
-      prototype over a promise. This section carries the POV on design ×
-      emerging tech — written in Phase 2.
-    </p>
     <p>
       <a href={withBase("/contact")}>Get in touch →</a>
     </p>
@@ -89,14 +102,16 @@ const arc = [
     border-left: 3px solid var(--color-accent);
     padding-left: var(--space-6);
     padding-block: var(--space-2);
+    display: grid;
+    gap: var(--space-1);
   }
 
   .arc h3 {
     font-size: var(--text-base);
   }
 
-  .arc p {
-    color: var(--color-ink-muted);
+  .arc-note {
+    color: var(--color-ink-secondary);
     font-size: var(--text-sm);
   }
 </style>

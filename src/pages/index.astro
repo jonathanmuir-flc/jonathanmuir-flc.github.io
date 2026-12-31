@@ -11,16 +11,15 @@ const featured = (await getCollection("caseStudies", ({ data }) => data.featured
 
 <BaseLayout title="Home">
   <section class="hero container">
-    <p class="eyebrow">Creative Technologist · Design Engineer</p>
+    <p class="eyebrow">Design Engineer · Brand Lead</p>
     <h1>
       Systems thinking at the intersection of <em>design</em> and
       <em>emerging technology</em>.
     </h1>
-    <!-- PLACEHOLDER positioning copy — final voice written in Phase 2 -->
     <p class="hero-lede">
-      [Placeholder] I design brand and product systems — and build them in
-      code. Fifteen years across enterprise (Cisco, Dell Technologies, Flex)
-      and startups, currently shaping AI-era GRC at LogicGate.
+      I design brand and product systems, and build them in code. Fifteen
+      years across enterprise (Cisco, Dell Technologies, Flex) and startups,
+      now building AI-assisted brand operations at LogicGate.
     </p>
     <div class="hero-actions">
       <a class="button" href={withBase("/work")}>See the work</a>
@@ -42,12 +41,10 @@ const featured = (await getCollection("caseStudies", ({ data }) => data.featured
     <div>
       <p class="eyebrow">About</p>
       <h2>Design, marketing, product, engineering — the crossover is the point.</h2>
-      <!-- PLACEHOLDER about teaser copy -->
       <p>
-        [Placeholder] From global matrixed organizations to fast-paced
-        startups, the constant is building systems that let creative work
-        scale. More on the arc — and the philosophy behind it — on the about
-        page.
+        Fifteen years at Cisco, Dell Technologies, Flex and LogicGate, working with
+        product, engineering and marketing teams on visual systems that scale.
+        The full career arc is on the About page.
       </p>
       <a href={withBase("/about")}>Read the full story →</a>
     </div>
@@ -56,14 +53,23 @@ const featured = (await getCollection("caseStudies", ({ data }) => data.featured
 
 <style>
   .hero {
-    padding-block: var(--space-24) var(--space-16);
+    padding-block: var(--space-12) var(--space-8);
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-4);
   }
 
+  /* One step down the type scale from --text-3xl (2.4rem against 3.2rem
+     at desktop widths), with a wider measure so it sets in three lines. */
   h1 {
-    font-size: var(--text-3xl);
-    max-width: 22ch;
+    font-size: var(--text-2xl);
+    max-width: 28ch;
+  }
+
+  /* Phones: one more step down. */
+  @media (max-width: 40rem) {
+    h1 {
+      font-size: var(--text-xl);
+    }
   }
 
   h1 em {
@@ -139,5 +145,10 @@ const featured = (await getCollection("caseStudies", ({ data }) => data.featured
     font-size: var(--text-xl);
     max-width: 28ch;
     margin-block: var(--space-3) var(--space-4);
+  }
+
+  .about-teaser p:not(.eyebrow) {
+    margin-bottom: var(--space-4);
+    color: var(--color-ink-secondary);
   }
 </style>
