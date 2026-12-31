@@ -39,11 +39,36 @@ h3,
 h4 {
   font-family: var(--font-display);
   line-height: var(--leading-tight);
-  text-wrap: balance;
 }
 
 p {
   max-width: 65ch;
+}
+
+/* ---- No single-word lines ------------------------------------------
+   Site rule: a line of text never holds one word on its own. Headings
+   and short text balance their lines; running text uses pretty, which
+   avoids a short last line. Neither is guaranteed (and support varies),
+   so src/lib/typography.ts also keeps the last two words of every text
+   block together at build time: a non-breaking space in running text,
+   and a .pair span in balanced text that only binds where balance is
+   missing (a hard join fights the balancer). */
+:where(h1, h2, h3, h4, h5, h6, figcaption, caption, blockquote, summary, label, dt, th, .eyebrow) {
+  text-wrap: balance;
+}
+
+:where(p, li, dd, td) {
+  text-wrap: pretty;
+}
+
+.pair {
+  white-space: nowrap;
+}
+
+@supports (text-wrap: balance) {
+  .pair {
+    white-space: inherit;
+  }
 }
 
 a {
